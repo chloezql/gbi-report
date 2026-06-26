@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>企业出海竞争力报告 · 免费领取</title>
+  <meta name="description" content="免费生成企业出海竞争力报告，看清市场位置与短板，并获得一对一顾问解读。" />
+  <style>
+    :root {
+      --grad: linear-gradient(135deg, #e8742c 0%, #d98b56 28%, #7fb8b0 70%, #5fc4cf 100%);
+      --ink: #1c2b33;
+      --ink-soft: #5a6b73;
+      --line: #e4e9ec;
+      --teal: #2a9aa6;
+      --teal-dark: #1f7682;
+      --bg: #f4f6f7;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(28, 43, 51, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #fff;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: var(--grad);
+      color: #fff;
+      padding: 38px 24px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero .logo {
+      display: block;
+      height: 46px;
+      width: auto;
+      margin: 0 auto 16px;
+    }
+    .hero .eyebrow {
+      font-size: 12px;
+      letter-spacing: 1px;
+      opacity: .9;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .hero .eyebrow::before,
+    .hero .eyebrow::after {
+      content: "";
+      width: 22px; height: 1px;
+      background: rgba(255,255,255,.7);
+    }
+    .hero h1 {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      opacity: .92;
+      margin: 0 0 6px;
+    }
+    .hero h2 {
+      font-size: 25px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- Benefits ---------- */
+    .benefits {
+      padding: 22px 24px 6px;
+    }
+    .benefits .title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+    .benefit {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .benefit .check {
+      flex: 0 0 20px;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    .benefit b { font-size: 14.5px; display: block; }
+    .benefit p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+
+    /* ---------- Form ---------- */
+    form { padding: 8px 24px 32px; }
+
+    .group { margin-top: 18px; }
+    .group-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group-head .idx {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field label .req { color: #e0592c; margin-left: 2px; }
+    .field .hint { font-weight: 400; color: var(--ink-soft); font-size: 11.5px; }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #fafbfb;
+      transition: border-color .15s, box-shadow .15s;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 72px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(42,154,166,.12);
+      background: #fff;
+    }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%235a6b73' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 34px; }
+
+    /* chips (multi-select) */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      background: #fafbfb;
+      transition: all .12s;
+    }
+    .chip input:checked + span {
+      border-color: var(--teal);
+      background: rgba(42,154,166,.1);
+      color: var(--teal-dark);
+      font-weight: 600;
+    }
+
+    .err-msg { color: #e0592c; font-size: 12px; margin-top: 5px; display: none; }
+    .field.invalid input,
+    .field.invalid select { border-color: #e0592c; background: #fff7f4; }
+    .field.invalid .err-msg { display: block; }
+
+    .submit {
+      width: 100%;
+      margin-top: 24px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .1s, opacity .15s;
+    }
+    .submit:active { transform: scale(.985); }
+    .submit:disabled { opacity: .6; cursor: not-allowed; }
+
+    .form-error {
+      display: none;
+      text-align: center;
+      font-size: 13px;
+      color: #e0592c;
+      background: #fff7f4;
+      border: 1px solid #f3d3c6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+    .form-error.show { display: block; }
+
+    .privacy {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* ---------- Success ---------- */
+    .success {
+      display: none;
+      padding: 70px 30px 90px;
+      text-align: center;
+    }
+    .success .icon {
+      width: 72px; height: 72px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 36px;
+      box-shadow: var(--shadow);
+    }
+    .success h3 { font-size: 21px; margin: 0 0 12px; }
+    .success p { color: var(--ink-soft); font-size: 14px; line-height: 1.7; margin: 0 auto; max-width: 320px; }
+    .success .meta {
+      margin-top: 26px;
+      font-size: 12.5px;
+      color: var(--teal-dark);
+      background: rgba(42,154,166,.08);
+      border-radius: 10px;
+      padding: 14px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="eyebrow">限时免费开放 · 出海竞争力诊断</div>
+      <img class="logo" src="assets/gbi-logo.png" alt="GBI" />
+      <h1>免 费 生 成</h1>
+      <h2>「企业出海竞争力报告」</h2>
+    </header>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+      <p class="title">你将获得</p>
+      <div class="benefit"><div class="check">✓</div><div><b>企业出海竞争力报告</b><p>看清当前市场位置与短板</p></div></div>
+      <div class="benefit"><div class="check">✓</div><div><b>《美洲市场进入策略》</b><p>北美、拉美怎么进，一份讲清</p></div></div>
+      <div class="benefit"><div class="check">✓</div><div><b>出海合规初筛</b><p>提前排查主要合规风险</p></div></div>
+      <div class="benefit"><div class="check">✓</div><div><b>15 分钟一对一咨询</b><p>真人顾问帮你解读报告</p></div></div>
+    </section>
+
+    <!-- FORM -->
+    <form id="leadForm" novalidate>
+      <!-- honeypot: 真人看不到，机器人易误填，用于过滤垃圾提交 -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off"
+             style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
+      <!-- 1. 联系方式 -->
+      <div class="group">
+        <p class="group-head"><span class="idx">1</span>留下联系方式</p>
+
+        <div class="field">
+          <label>姓名 <span class="req">*</span></label>
+          <input type="text" name="name" placeholder="如何称呼您" required />
+          <div class="err-msg">请填写姓名</div>
+        </div>
+
+        <div class="field">
+          <label>公司名称 <span class="req">*</span></label>
+          <input type="text" name="company" placeholder="您的公司全称" required />
+          <div class="err-msg">请填写公司名称</div>
+        </div>
+
+        <div class="field">
+          <label>手机号 <span class="req">*</span></label>
+          <input type="tel" name="phone" placeholder="方便顾问电话与您联系" required />
+          <div class="err-msg">请填写手机号</div>
+        </div>
+
+        <div class="field">
+          <label>微信号 <span class="req">*</span></label>
+          <input type="text" name="wechat" placeholder="方便顾问微信与您联系" required />
+          <div class="err-msg">请填写微信号</div>
+        </div>
+
+        <div class="field">
+          <label>企业邮箱 <span class="req">*</span> <span class="hint">（推荐使用公司邮箱，用于发送报告）</span></label>
+          <input type="email" name="email" placeholder="name@company.com" required />
+          <div class="err-msg">请填写正确的邮箱</div>
+        </div>
+
+        <div class="field">
+          <label>职位 <span class="hint">（选填）</span></label>
+          <input type="text" name="title" placeholder="如：创始人 / 海外业务负责人" />
+        </div>
+      </div>
+
+      <!-- 2. 企业 & 产品 -->
+      <div class="group">
+        <p class="group-head"><span class="idx">2</span>企业 / 产品信息</p>
+
+        <div class="field">
+          <label>所属行业 / 品类 <span class="req">*</span></label>
+          <select name="industry" required>
+            <option value="">请选择</option>
+            <option>消费电子 / 3C</option>
+            <option>家用电器</option>
+            <option>家居 / 家具</option>
+            <option>家纺 / 软装</option>
+            <option>服装 / 鞋帽 / 时尚</option>
+            <option>箱包 / 配饰</option>
+            <option>珠宝 / 钟表 / 眼镜</option>
+            <option>美妆 / 个护</option>
+            <option>母婴 / 玩具</option>
+            <option>宠物用品</option>
+            <option>户外 / 运动</option>
+            <option>新能源 / 储能 / 光伏</option>
+            <option>照明 / 电工</option>
+            <option>五金 / 工具</option>
+            <option>机械 / 设备 / 工业品</option>
+            <option>汽车 / 配件 / 摩配</option>
+            <option>电子元器件 / 半导体</option>
+            <option>建材 / 卫浴</option>
+            <option>包装 / 印刷</option>
+            <option>化工 / 新材料</option>
+            <option>医疗器械 / 健康</option>
+            <option>食品 / 饮料 / 保健品</option>
+            <option>农业 / 农产品</option>
+            <option>园艺 / 户外生活</option>
+            <option>办公 / 文具</option>
+            <option>礼品 / 工艺品</option>
+            <option>软件 / SaaS</option>
+            <option>游戏 / 互联网 / 应用</option>
+            <option>跨境电商 / 贸易服务</option>
+            <option>物流 / 供应链</option>
+            <option>其他</option>
+          </select>
+          <div class="err-msg">请选择所属行业</div>
+        </div>
+
+        <div class="field">
+          <label>主营产品 <span class="hint">（一句话）</span></label>
+          <input type="text" name="product" placeholder="如：便携式储能电源" />
+        </div>
+
+        <div class="field">
+          <label>公司规模 <span class="req">*</span></label>
+          <select name="size" required>
+            <option value="">请选择年营收区间</option>
+            <option>100 万以下</option>
+            <option>100 万 - 500 万</option>
+            <option>500 万 - 1000 万</option>
+            <option>1000 万 - 5000 万</option>
+            <option>5000 万 - 1 亿</option>
+            <option>1 亿 - 5 亿</option>
+            <option>5 亿以上</option>
+          </select>
+          <div class="err-msg">请选择公司规模</div>
+        </div>
+
+        <div class="field">
+          <label>当前出海阶段 <span class="req">*</span></label>
+          <select name="stage" required>
+            <option value="">请选择</option>
+            <option>还没开始，正在调研</option>
+            <option>刚起步，小规模尝试</option>
+            <option>已有稳定海外业务</option>
+            <option>想拓展新的海外市场</option>
+          </select>
+          <div class="err-msg">请选择出海阶段</div>
+        </div>
+
+        <div class="field">
+          <label>目标市场 <span class="hint">（可多选）</span></label>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="markets" value="北美" /><span>北美</span></label>
+            <label class="chip"><input type="checkbox" name="markets" value="拉美" /><span>拉美</span></label>
+            <label class="chip"><input type="checkbox" name="markets" value="欧洲" /><span>欧洲</span></label>
+            <label class="chip"><input type="checkbox" name="markets" value="东南亚" /><span>东南亚</span></label>
+            <label class="chip"><input type="checkbox" name="markets" value="中东" /><span>中东</span></label>
+            <label class="chip"><input type="checkbox" name="markets" value="日韩" /><span>日韩</span></label>
+            <label class="chip"><input type="checkbox" name="markets" value="其他" /><span>其他</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>主要销售渠道 <span class="hint">（可多选）</span></label>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="channels" value="亚马逊" /><span>亚马逊</span></label>
+            <label class="chip"><input type="checkbox" name="channels" value="独立站" /><span>独立站</span></label>
+            <label class="chip"><input type="checkbox" name="channels" value="TikTok" /><span>TikTok</span></label>
+            <label class="chip"><input type="checkbox" name="channels" value="线下经销" /><span>线下经销</span></label>
+            <label class="chip"><input type="checkbox" name="channels" value="B2B / 外贸" /><span>B2B / 外贸</span></label>
+            <label class="chip"><input type="checkbox" name="channels" value="尚未销售" /><span>尚未销售</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 需求 -->
+      <div class="group">
+        <p class="group-head"><span class="idx">3</span>你的需求</p>
+
+        <div class="field">
+          <label>当前最头疼的问题 <span class="hint">（可多选）</span></label>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="pains" value="不知道选哪个市场" /><span>不知道选哪个市场</span></label>
+            <label class="chip"><input type="checkbox" name="pains" value="找不到客户/渠道" /><span>找不到客户/渠道</span></label>
+            <label class="chip"><input type="checkbox" name="pains" value="品牌力不足" /><span>品牌力不足</span></label>
+            <label class="chip"><input type="checkbox" name="pains" value="合规/认证难" /><span>合规/认证难</span></label>
+            <label class="chip"><input type="checkbox" name="pains" value="物流/供应链" /><span>物流/供应链</span></label>
+            <label class="chip"><input type="checkbox" name="pains" value="本地化运营" /><span>本地化运营</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>补充说明 <span class="hint">（选填）</span></label>
+          <textarea name="note" placeholder="想重点了解的内容、期望的联系时间等"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit" id="submitBtn">免费领取我的出海报告</button>
+      <p class="form-error" id="formError"></p>
+      <p class="privacy">提交即表示同意我们就该报告与您联系。<br/>您的信息仅用于报告交付与顾问跟进，不会对外公开。</p>
+    </form>
+
+    <!-- SUCCESS -->
+    <section class="success" id="success">
+      <div class="icon">✓</div>
+      <h3>提交成功！</h3>
+      <p>我们已收到您的信息，顾问将在 <b>1–2 个工作日内</b> 与您联系，并交付您的《企业出海竞争力报告》。</p>
+      <div class="meta">如需加急，可直接邮件至 info@gbiworld.org</div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      // ===== Supabase 配置 =====
+      var SUPABASE_URL = 'https://bncheqgtjgmphjaidnlu.supabase.co';
+      var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJuY2hlcWd0amdtcGhqYWlkbmx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0NTAyNzksImV4cCI6MjA5ODAyNjI3OX0.sk2eCQOWSE02ebmemUGL87V6_6fsOdMhTUu8UIHB2Os';
+      var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      var form = document.getElementById('leadForm');
+      var success = document.getElementById('success');
+      var submitBtn = document.getElementById('submitBtn');
+      var formError = document.getElementById('formError');
+
+      function setInvalid(field, invalid) {
+        field.classList.toggle('invalid', invalid);
+      }
+
+      function showError(msg) {
+        formError.textContent = msg;
+        formError.classList.add('show');
+      }
+      function clearError() {
+        formError.classList.remove('show');
+      }
+
+      function validate() {
+        var ok = true;
+        var firstBad = null;
+
+        form.querySelectorAll('[required]').forEach(function (el) {
+          var field = el.closest('.field');
+          var bad = !el.value.trim();
+          setInvalid(field, bad);
+          if (bad && !firstBad) firstBad = field;
+          if (bad) ok = false;
+        });
+
+        var email = form.querySelector('[name="email"]');
+        if (email.value.trim()) {
+          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+          var field = email.closest('.field');
+          setInvalid(field, !emailOk);
+          if (!emailOk) { ok = false; if (!firstBad) firstBad = field; }
+        }
+
+        if (firstBad) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return ok;
+      }
+
+      function getChecked(name) {
+        return Array.prototype.map.call(
+          form.querySelectorAll('input[name="' + name + '"]:checked'),
+          function (el) { return el.value; }
+        );
+      }
+
+      function val(name) {
+        var el = form.querySelector('[name="' + name + '"]');
+        var v = el ? el.value.trim() : '';
+        return v || null;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearError();
+        if (!validate()) return;
+
+        // 蜜罐被填 = 机器人：假装成功，不写库
+        if (form.querySelector('[name="website"]').value) {
+          showSuccess();
+          return;
+        }
+
+        var payload = {
+          name: val('name'),
+          company: val('company'),
+          phone: val('phone'),
+          wechat: val('wechat'),
+          email: val('email'),
+          title: val('title'),
+          industry: val('industry'),
+          product: val('product'),
+          company_size: val('size'),
+          stage: val('stage'),
+          markets: getChecked('markets'),
+          channels: getChecked('channels'),
+          pains: getChecked('pains'),
+          note: val('note'),
+          source: 'consultation_landing'
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '提交中…';
+
+        supabase.from('leads').insert(payload).then(function (res) {
+          if (res.error) {
+            console.error('[GBI lead] insert error', res.error);
+            submitBtn.disabled = false;
+            submitBtn.textContent = '免费领取我的出海报告';
+            showError('提交失败，请稍后重试，或邮件至 info@gbiworld.org');
+            return;
+          }
+          showSuccess();
+        }).catch(function (err) {
+          console.error('[GBI lead] network error', err);
+          submitBtn.disabled = false;
+          submitBtn.textContent = '免费领取我的出海报告';
+          showError('网络异常，请检查网络后重试');
+        });
+      });
+
+      function showSuccess() {
+        form.style.display = 'none';
+        document.querySelector('.benefits').style.display = 'none';
+        success.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // 实时清除错误态
+      form.addEventListener('input', function (e) {
+        var field = e.target.closest('.field');
+        if (field && field.classList.contains('invalid')) field.classList.remove('invalid');
+        clearError();
+      });
+
+      // 作为 iframe 嵌入时，向父页面上报自身高度，实现高度自适应（无内部滚动条）
+      function postHeight() {
+        var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+        try { parent.postMessage({ type: 'gbi-form-height', height: h }, '*'); } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      if (window.ResizeObserver) {
+        new ResizeObserver(postHeight).observe(document.body);
+      }
+    })();
+  </script>
+</body>
+</html>
